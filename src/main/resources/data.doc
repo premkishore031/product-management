@@ -1,0 +1,13 @@
+insert into product
+(name,price,quantity)
+values('Laptop',55500.00,5);
+insert into product
+(name,price,quantity)values('Mobile',15000.00,15);
+insert into product
+(name,price,quantity)values('Headphones',2000.00,25);
+insert into product
+(name,price,quantity)values('Keyboard',1200.00,10);
+insert into product
+(name,price,quantity)values('Mouse',800.00,20);
+insert into product
+(name,price,quantity)values('Tab',10000.00,30);
