@@ -5,20 +5,16 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
-
 import org.springframework.security.oauth2.core.user.OAuth2User;
-
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-
 import org.springframework.stereotype.Component;
 
 import com.product_management.config.JwtUtil;
 
 import jakarta.servlet.ServletException;
-
 import jakarta.servlet.http.HttpServletRequest;
-
 import jakarta.servlet.http.HttpServletResponse;
 
 @Component
@@ -27,6 +23,9 @@ public class OAuth2LoginSuccessHandler
 
     @Autowired
     private JwtUtil jwtUtil;
+    
+    @Value("${frontend.url}")
+    private String frontendUrl;
 
     @Override
     public void onAuthenticationSuccess(
@@ -56,10 +55,17 @@ public class OAuth2LoginSuccessHandler
 
         System.out.println("Access Token :: " + accessToken);
         System.out.println("Refresh Token :: " + refreshToken);
+        
+        
+        System.out.println("frontendUrl::"+frontendUrl);
+        
+        int port = request.getServerPort();
+        System.out.println("port::"+port);
+        
 
         // ✅ Redirect React Frontend with Tokens
         String redirectUrl =
-                "http://localhost:5173/dashboard"
+        		frontendUrl+"/dashboard"
                 + "?accessToken="
                 + URLEncoder.encode(
                         accessToken,

@@ -1,7 +1,6 @@
 package com.product_management.config;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +28,19 @@ public class JwtFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
+        
+        String path = request.getServletPath();
+        System.out.println("path::"+path);
+
+        if (path.startsWith("/oauth2") ||
+        	    path.startsWith("/login/oauth2") ||
+        	    path.startsWith("/login") ||
+        	    path.startsWith("/auth") ||
+        	    path.startsWith("/error") ||
+        	    path.startsWith("/.well-known")) {
+        	    filterChain.doFilter(request, response);
+        	    return;
+        	}
 
         String token = null;
         String username = null;
@@ -65,6 +77,7 @@ public class JwtFilter extends OncePerRequestFilter {
             response.getWriter().write("Invalid token");
             return;
         }
+        
 
         filterChain.doFilter(request, response);
     }
