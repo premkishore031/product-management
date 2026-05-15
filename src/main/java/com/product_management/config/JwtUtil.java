@@ -40,7 +40,7 @@ public class JwtUtil {
                 .setIssuedAt(new Date())
                 .claim("role", role)
 //                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 10)) // 1 ms
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 5)) // 2 min
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 3)) // 3 min
 //                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hours
                 .signWith(key)
                 .compact();

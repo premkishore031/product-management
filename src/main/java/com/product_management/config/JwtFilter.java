@@ -20,7 +20,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Autowired
     private JwtUtil jwtUtil;
-
+ 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -32,15 +32,15 @@ public class JwtFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
         System.out.println("path::"+path);
 
-        if (path.startsWith("/oauth2") ||
-        	    path.startsWith("/login/oauth2") ||
-        	    path.startsWith("/login") ||
-        	    path.startsWith("/auth") ||
-        	    path.startsWith("/error") ||
-        	    path.startsWith("/.well-known")) {
-        	    filterChain.doFilter(request, response);
-        	    return;
-        	}
+//        if (path.startsWith("/oauth2") ||
+//        	    path.startsWith("/login/oauth2") ||
+//        	    path.startsWith("/login") ||
+//        	    path.startsWith("/auth") ||
+//        	    path.startsWith("/error") ||
+//        	    path.startsWith("/.well-known")) {
+//        	    filterChain.doFilter(request, response);
+//        	    return;
+//        	}
 
         String token = null;
         String username = null;

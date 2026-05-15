@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com</groupId>
 	<artifactId>product-management</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.2-SNAPSHOT</version>
 	<name/>
 	<description/>
 	<url/>
@@ -105,7 +105,10 @@
 					</docker>
 					<image>
 						<name>
-							premrishon/mmvapril2026-${project.artifactId}:${project.version}</name>
+						<!--For Docker-->
+						<!--premrishon/mmvapril2026-${project.artifactId}:${project.version}</name>-->	
+						<!--For Kubernetes-->
+							premrishon/kubernetes-${project.artifactId}:${project.version}</name>
 						<env>
 							<BP_JVM_VERSION>${java.version}</BP_JVM_VERSION>
 						</env>

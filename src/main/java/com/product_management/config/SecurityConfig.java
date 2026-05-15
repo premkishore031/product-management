@@ -26,7 +26,7 @@ public class SecurityConfig {
     private JwtFilter jwtFilter;
     
     @Autowired
-    private OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
+    private OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler; 
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
